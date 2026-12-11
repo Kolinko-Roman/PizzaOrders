@@ -23,13 +23,14 @@ jobs:
           - 11211:11211
     env:
       STAGE: ${{ matrix.stage }}
-      CACHE_CONTAINER: ${{ job.services.memcached.id }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
       - name: Build and verify HTTP scenarios
+        env:
+          CACHE_CONTAINER: ${{ job.services.memcached.id }}
         shell: bash
         run: |
           set -euo pipefail
