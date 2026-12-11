@@ -13,6 +13,6 @@ public sealed class CreateOrderValidationFilter(IValidator<CreateOrderCommand> v
 
         var errors = validation.Errors.GroupBy(error => error.PropertyName)
             .ToDictionary(group => group.Key, group => group.Select(error => error.ErrorMessage).ToArray());
-        return Results.ValidationProblem(errors, title: "��ॢ?�� ���? ����������");
+        return Results.ValidationProblem(errors, title: "Перевірте дані замовлення");
     }
 }
